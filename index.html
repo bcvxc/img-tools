@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="baidu-site-verification" content="codeva-AJZjtIsFyg" />
+<meta name="google-site-verification" content="I9HVd1hV5U-1LGjoE9bRqLh6Hz3pAj3pMVxRYvr7npw" />
+<meta name="keywords" content="在线工具,免费,img-tools">
+<meta name="description" content="免费在线图片处理工具集，支持图片压缩、格式转换、尺寸调整，无需上传服务器">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PicPress - ????????</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0A1A2F;--card:#0F2440;--surface:#152D50;--cyan:#00D4FF;--pink:#FF6B9D;--amber:#F7DC6F;--text:#E8EEF4;--muted:#8AA4BF;--border:rgba(0,212,255,.2);--radius:16px}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;align-items:center;background-image:radial-gradient(ellipse at 30% 50%,rgba(0,212,255,.05) 0%,transparent 50%),radial-gradient(ellipse at 70% 20%,rgba(255,107,157,.04) 0%,transparent 50%)}
+.ad-banner{width:100%;max-width:900px;padding:8px 16px}
+.ad-placeholder{min-height:60px;background:var(--surface);border:1px dashed var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--muted)}
+.container{flex:1;width:100%;max-width:700px;padding:20px}
+header{text-align:center;padding:20px 0}
+h1{font-size:42px;font-weight:800;letter-spacing:-1px}
+.gradient{background:linear-gradient(135deg,var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.tagline{font-size:14px;color:var(--muted);margin-top:4px}
+.upload-zone{width:100%;min-height:200px;background:var(--card);border:2px dashed var(--border);border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;cursor:pointer;transition:all .2s;margin-bottom:20px}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--cyan);background:rgba(0,212,255,.05)}
+.upload-icon{font-size:48px;opacity:.6}
+.upload-text{font-size:15px;color:var(--muted)}
+.file-info{font-size:12px;color:var(--amber)}
+.controls{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;display:flex;flex-direction:column;gap:16px;margin-bottom:20px}
+.quality-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quality-row label{font-size:13px;color:var(--muted);min-width:60px}
+input[type=range]{flex:1;min-width:120px;accent-color:var(--cyan)}
+.quality-value{font-size:14px;font-weight:700;color:var(--cyan);min-width:32px;text-align:right}
+.format-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.format-row label{font-size:13px;color:var(--muted)}
+.format-row button{padding:6px 18px;border:1px solid var(--border);border-radius:20px;background:transparent;color:var(--muted);font-size:13px;cursor:pointer;transition:all .2s}
+.format-row button:hover{border-color:var(--cyan);color:var(--text)}
+.format-row button.active{background:rgba(0,212,255,.15);border-color:var(--cyan);color:var(--cyan)}
+.btn-compress{width:100%;padding:14px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--cyan),var(--pink));color:#fff;font-size:17px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(0,212,255,.2)}
+.btn-compress:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(0,212,255,.3)}
+.btn-compress:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.result-panel{width:100%;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
+.result-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(0,212,255,.1)}
+.result-item:last-child{border-bottom:none}
+.result-name{font-size:14px;color:var(--text)}
+.result-size{font-size:12px;color:var(--muted)}
+.result-saved{font-size:12px;color:var(--amber)}
+.btn-download{padding:6px 16px;border:1px solid var(--cyan);border-radius:6px;background:rgba(0,212,255,.1);color:var(--cyan);font-size:12px;cursor:pointer;transition:all .2s}
+.btn-download:hover{background:rgba(0,212,255,.2)}
+.hidden{display:none!important}
+@media(max-width:600px){h1{font-size:28px}.container{padding:12px}}
+</style>
+</head>
+<body>
+<div class="ad-banner"><div class="ad-placeholder">Google AdSense ? ???</div></div>
+<div class="container">
+<header>
+<h1>Pic<span class="gradient">Press</span></h1>
+<p class="tagline">?????? ? ?? ? ??? ? ?????????</p>
+</header>
+<div class="upload-zone" id="uploadZone">
+<div class="upload-icon">??</div>
+<p class="upload-text">????????????</p>
+<p class="file-info" id="fileInfo"></p>
+<input type="file" id="fileInput" accept="image/*" multiple hidden>
+</div>
+<div class="controls" id="controls">
+<div class="quality-row">
+<label>????</label>
+<input type="range" id="qualitySlider" min="10" max="100" value="75">
+<span class="quality-value" id="qualityValue">75%</span>
+</div>
+<div class="format-row">
+<label>????</label>
+<button class="active" data-format="image/jpeg">JPG</button>
+<button data-format="image/png">PNG</button>
+<button data-format="image/webp">WebP</button>
+</div>
+<button class="btn-compress" id="compressBtn" disabled>? ????</button>
+</div>
+<div class="result-panel hidden" id="resultPanel">
+<h3 style="font-size:14px;color:var(--muted);margin-bottom:12px">????</h3>
+<div id="resultList"></div>
+</div>
+</div>
+<div class="ad-banner"><div class="ad-placeholder">Google AdSense ? ???</div></div>
+<script>
+const uploadZone=document.getElementById('uploadZone'),fileInput=document.getElementById('fileInput'),
+fileInfo=document.getElementById('fileInfo'),qualitySlider=document.getElementById('qualitySlider'),
+qualityValue=document.getElementById('qualityValue'),compressBtn=document.getElementById('compressBtn'),
+resultPanel=document.getElementById('resultPanel'),resultList=document.getElementById('resultList');
+
+let files=[], outputFormat='image/jpeg';
+
+uploadZone.addEventListener('click',()=>fileInput.click());
+uploadZone.addEventListener('dragover',e=>{e.preventDefault();uploadZone.classList.add('dragover')});
+uploadZone.addEventListener('dragleave',()=>uploadZone.classList.remove('dragover'));
+uploadZone.addEventListener('drop',e=>{e.preventDefault();uploadZone.classList.remove('dragover');handleFiles(e.dataTransfer.files)});
+fileInput.addEventListener('change',e=>handleFiles(e.target.files));
+qualitySlider.addEventListener('input',()=>{qualityValue.textContent=qualitySlider.value+'%'});
+
+document.querySelectorAll('.format-row button').forEach(b=>b.addEventListener('click',()=>{
+document.querySelectorAll('.format-row button').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');outputFormat=b.dataset.format}));
+
+function handleFiles(f){files=Array.from(f).filter(x=>x.type.startsWith('image/'));fileInfo.textContent=files.length?files.length+' ??????':'';compressBtn.disabled=!files.length}
+
+compressBtn.addEventListener('click',async()=>{
+compressBtn.disabled=true;compressBtn.textContent='? ???...';resultPanel.classList.remove('hidden');resultList.innerHTML='';
+const quality=qualitySlider.value/100;
+let totalOriginal=0,totalCompressed=0;
+for(const f of files){
+const item=document.createElement('div');item.className='result-item';
+item.innerHTML=`<span class="result-name">${f.name}</span><span class="result-size">???...</span><span></span>`;
+resultList.appendChild(item);
+const originalSize=f.size;totalOriginal+=originalSize;
+const img=await createImageBitmap(f);const c=document.createElement('canvas');c.width=img.width;c.height=img.height;
+const ctx=c.getContext('2d');ctx.drawImage(img,0,0);
+const blob=await new Promise(r=>c.toBlob(r,outputFormat,quality));
+const compressedSize=blob.size;totalCompressed+=compressedSize;
+const saved=originalSize-compressedSize;
+const url=URL.createObjectURL(blob);
+item.innerHTML=`<span class="result-name">${f.name}</span>
+<span class="result-size">${formatSize(originalSize)} ? ${formatSize(compressedSize)}</span>
+<span class="result-saved">? ${formatSize(saved)} (${Math.round(saved/originalSize*100)}%)</span>
+<a class="btn-download" href="${url}" download="${f.name.replace(/\.[^.]+$/,'')}.${outputFormat.split('/')[1]}">??</a>`;
+}
+resultList.insertAdjacentHTML('beforeend',`<div class="result-item" style="font-weight:700;color:var(--amber)">??: ${formatSize(totalOriginal)} ? ${formatSize(totalCompressed)} ? ${formatSize(totalOriginal-totalCompressed)}</div>`);
+compressBtn.textContent='? ????';compressBtn.disabled=false});
+
+function formatSize(b){return b<1024?b+' B':b<1048576?(b/1024).toFixed(1)+' KB':(b/1048576).toFixed(1)+' MB'}
+</script>
+</body>
+</html>
+
